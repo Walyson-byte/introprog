@@ -29,16 +29,17 @@ for c in range(1, tentativas + 1):
 
     for i in range(len(palavra_secreta)):
         if chute[i] == palavra_secreta[i]:
-            resultado += "🟩"
+            resultado += f"\033[1;30;42m{chute[i]}\033[m"
         elif chute[i] in palavra_secreta:
-            resultado += "🟨"
+            resultado += f"\033[1;30;43m{chute[i]}\033[m"
         else:
-            resultado += "⬛"
+            resultado += f"\033[7m{chute[i]}\033[m"
+
     print(f"{resultado}\n")
     tentativas -= 1
     if chute == palavra_secreta:
         print("\033[1;32mVocê venceu, PARABÉNS!\033[m")
         break
     if tentativas == 0:
-        print("\033[1;31mAcabou suas tentativas, infelizmente não foi dessa vez.Mas, muito obrigado por jogar o nosso jogo!\033[m")
+        print("\033[1;31mAcabou suas tentativas, infelizmente não foi dessa vez. Mas, muito obrigado por jogar o nosso jogo!\033[m")
         break
